@@ -21,16 +21,19 @@ document.addEventListener('DOMContentLoaded', function() {
 // Precios de los servicios (sin distinción por tipo de vehículo)
 const PRECIOS = {
     estandar: 20000,
-    premium: 30000,
+    premium: 35000,
     personalizado: {
-        base: 20000,
-        'limpieza-butacas': 15000,
+        'lavado-estandar': 20000,
+        'lavado-basico': 13000,
+        'interior-basico': 13000,
+        'lavado-detallado': 25000,
+        'limpieza-detallada-interior': 25000,
+        'full-detallado': 50000,
         'revividor-interior': 10000,
-        'abrillantado': 70000,
-        'pulido-opticas': 45000,
+        'pulido-opticas': 60000,
         'pulido-cera': 5000,
-        'limpieza-techo': 15000,
-        'lavado-motor': 20000,
+        'limpieza-techo': 20000,
+        'lavado-motor': 25000,
         'detallado-interior': 40000,
         'detallado-ruedas': 15000
     }
@@ -84,18 +87,11 @@ function handleWashTypeChange() {
     if (selectedWashType === 'personalizado') {
         customServicesSection.style.display = 'block';
         customServicesSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        
-        // Asegurar que el lavado estándar esté siempre marcado y deshabilitado
-        const lavadoEstandarCheckbox = document.getElementById('lavado-estandar');
-        if (lavadoEstandarCheckbox) {
-        }
     } else {
         customServicesSection.style.display = 'none';
-        // Limpiar selecciones de servicios personalizados (excepto el lavado estándar)
+        // Limpiar todas las selecciones de servicios personalizados
         customServiceInputs.forEach(input => {
-            if (input.id !== 'lavado-estandar') {
-                
-            }
+            input.checked = false;
         });
     }
     
@@ -107,9 +103,9 @@ function updateSummary() {
     const selectedWashType = document.querySelector('input[name="washType"]:checked');
     if (selectedWashType) {
         const washTypeNames = {
-            'estandar': 'Lavado Estándar',
+            'estandar': 'Lavado Básico + Interior completo',
             'premium': 'Lavado Premium',
-            'personalizado': 'Lavado Personalizado'
+            'personalizado': 'Servicio Personalizado'
         };
         
         summaryWashType.textContent = washTypeNames[selectedWashType.value];
@@ -141,12 +137,9 @@ function updateSummary() {
         let total = 0;
         
         if (selectedWashType.value === 'personalizado') {
-            // Empezar con el precio base (lavado estándar)
-            total = PRECIOS.personalizado.base;
-            
-            // Agregar servicios adicionales
+            // Para servicios personalizados, sumar todos los servicios seleccionados
             const selectedServices = Array.from(customServiceInputs)
-                .filter(input => input.checked && input.id !== 'lavado-estandar');
+                .filter(input => input.checked);
             
             selectedServices.forEach(input => {
                 total += PRECIOS.personalizado[input.value] || 0;
@@ -197,9 +190,9 @@ function generateWhatsAppMessage(formData) {
     const pickupDelivery = formData.get('pickupDelivery');
     
     const washTypeNames = {
-        'estandar': 'Lavado Estándar',
+        'estandar': 'Lavado Básico + Interior completo',
         'premium': 'Lavado Premium',
-        'personalizado': 'Lavado Personalizado'
+        'personalizado': 'Servicio Personalizado'
     };
     
     let message = `¡Hola! Quiero solicitar un turno para realizar un ${washTypeNames[washType]}.\n\n`;
@@ -211,16 +204,19 @@ function generateWhatsAppMessage(formData) {
             message += `Servicios solicitados:\n`;
             selectedServices.forEach(service => {
                 const serviceNames = {
-                    'lavado-estandar': '• Lavado Estándar (Base)',
-                    'limpieza-butacas': '• Limpieza de butacas',
+                    'lavado-estandar': '• Lavado básico + Interior básico',
+                    'lavado-basico': '• Lavado básico',
+                    'interior-basico': '• Interior básico',
+                    'lavado-detallado': '• Lavado al Detalle',
+                    'limpieza-detallada-interior': '• Limpieza detallada de Interior',
+                    'full-detallado': '• Lavado al Detalle + Interior al Detalle + Revividor de plásticos',
                     'revividor-interior': '• Revividor de plásticos interiores',
-                    'abrillantado': '• Abrillantado de carrocería',
                     'pulido-opticas': '• Pulido de ópticas',
                     'pulido-cera': '• Brillo extra con Cera',
                     'limpieza-techo': '• Limpieza de techo',
-                    'lavado-motor': '• Lavado de motor',
-                    'detallado-interior': '• Detallado Interior',
-                    'detallado-ruedas': '• Detallado de ruedas'
+                    'lavado-motor': '• Limpieza de motor',
+                    'detallado-interior': '• Limpieza al Detalle Interior',
+                    'detallado-ruedas': '• Limpieza al detalle de ruedas, pasaruedas y llantas'
                 };
                 message += `${serviceNames[service]}\n`;
             });
@@ -228,11 +224,9 @@ function generateWhatsAppMessage(formData) {
         }
         
         // Calcular subtotal para personalizado
-        let subtotal = PRECIOS.personalizado.base;
+        let subtotal = 0;
         selectedServices.forEach(service => {
-            if (service !== 'lavado-estandar') {
-                subtotal += PRECIOS.personalizado[service] || 0;
-            }
+            subtotal += PRECIOS.personalizado[service] || 0;
         });
         
         // Agregar servicio de búsqueda y entrega si está seleccionado
