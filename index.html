@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lavados Artesanales - Solicitar Turno</title>
+    <title>APD - A Puro Detail</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -12,10 +12,14 @@
     <header class="header">
         <div class="container">
             <div class="logo">
-                <img src="img/logo-lavadero.png" alt="Lavadero Artesanal" style="height:48px; margin-right:10px; vertical-align:middle;">
-                <h1>Lavados Artesanales</h1>
+                <img src="img/logo-lavadero.png" alt="Logo A Puro Detail" style="height:80px; margin-right:10px; vertical-align:middle;">
+                <img src="img/nombre png.png" alt="A Puro Detail" style="height:80px; margin-right:10px; vertical-align:middle;">
             </div>
             <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <a href="https://maps.app.goo.gl/cN1ELHDgyg8C6cxM6" target="_blank">Villa de Mayo - San Pedro 1673</a>
+                </div>
                 <div class="contact-item">
                     <i class="fab fa-whatsapp"></i>
                     <span>Franco: 11-5177-2083</span>
@@ -30,7 +34,7 @@
                 </div>
                 <div class="contact-item">
                     <i class="fab fa-instagram"></i>
-                    <a href="https://instagram.com/lavados_artesanales1" target="_blank" class="instagram-link">@lavados_artesanales1</a>
+                    <a href="https://instagram.com/apurodetail" target="_blank" class="instagram-link">@apurodetail</a>
                 </div>
             </div>
         </div>
@@ -40,57 +44,30 @@
         <div class="container">
             <div class="form-container">
                 <h2>Solicitar Turno</h2>
-                <p class="subtitle">Completa los datos para solicitar tu turno de lavado</p>
+                <p class="subtitle">Seleccione el servicio que desea.</p>
                 
                 <form id="appointmentForm" class="appointment-form">
-                    <!-- Información del vehículo -->
-                    <div class="form-section">
-                        <h3>Información del Vehículo</h3>
-                        
-                        <div class="form-group">
-                            <label for="vehicleModel">Modelo del vehículo:</label>
-                            <input type="text" id="vehicleModel" name="vehicleModel" required placeholder="Ej: Ford Fiesta 2020">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="vehicleType">Clasificación:</label>
-                            <select id="vehicleType" name="vehicleType" required>
-                                <option value="">Selecciona una opción</option>
-                                <option value="moto">Moto</option>
-                                <option value="auto" selected>Auto</option>
-                                <option value="suv">SUV</option>
-                                <option value="pickup">Pickup</option>
-                            </select>
-                        </div>
-                    </div>
-
                     <!-- Tipo de lavado -->
                     <div class="form-section">
                         <h3>Tipo de Lavado</h3>
                         
                         <div class="wash-types">
                             <div class="wash-option" data-type="estandar">
-                                <input type="radio" id="estandar" name="washType" value="estandar">
+                                <input type="radio" id="estandar" name="washType" value="estandar" checked>
                                 <label for="estandar" class="wash-card">
                                     <div class="wash-header">
-                                        <h4>Lavado Estándar</h4>
+                                        <h4>Lavado Básico + Interior completo</h4>
                                         <span class="price">$20.000</span>
                                     </div>
-                                    <p class="wash-description">Lavado de mantenimiento, este es el lavado perfecto para mantener impecable tu vehículo luego de realizarle una buena limpieza detallada.
-                                    </p>
-                                </label>
-                            </div>
-
-                            <div class="wash-option featured" data-type="plus">
-                                <input type="radio" id="plus" name="washType" value="plus" checked>
-                                <label for="plus" class="wash-card">
-                                    <div class="wash-header">
-                                        <h4>Lavado Plus</h4>
-                                        <span class="price">$30.000</span>
-                                        <span class="badge">MÁS PEDIDO</span>
-                                    </div>
                                     <p class="wash-description">
-                                        El lavado más pedido. Ideal para hacerlo luego de que tu vehículo haya estado mucho tiempo sin mantener, le devolvemos el brillo tanto por dentro como por fuera teniendo un excelente nivel de detalle.
+                                            🔴 Limpieza de pasaruedas, llantas y ruedas.<br>
+                                            🔴 Lavado siliconado de carrocería .<br>
+                                            🔴 Siliconado de ruedas.<br>
+                                            🔴 Aspirado de interior incluido asientos.<br>
+                                            🔴 Aspirado de baul.<br>
+                                            🔴 Limpieza de paneles y plásticos.<br>
+                                            🔴 Limpieza de marcos de puertas.<br>
+                                            🔴 Limpieza de alfombras.<br>
                                     </p>
                                 </label>
                             </div>
@@ -100,10 +77,24 @@
                                 <label for="premium" class="wash-card">
                                     <div class="wash-header">
                                         <h4>Lavado Premium</h4>
-                                        <span class="price">$50.000</span>
+                                        <span class="price">$35.000</span>
                                     </div>
                                     <p class="wash-description">
-                                        Lavado Reset. El lavado que tu auto necesita para dejarlo eliminar todo tipo de suciedad del interior incluyendo butacas, alfombras y también un pulido con cera que deja tu pintura brillante por varios meses. Este lavado es ideal hacerlo una vez cada tanto y luego mantenerlo con lavados de mantenimiento cada una o dos semanas.
+                                        🔴 Limpieza de pasaruedas, llantas y ruedas.<br>
+                                            🔴 Lavado siliconado de carrocería .<br>
+                                            🔴 Siliconado de ruedas.<br>
+                                            🔴 Aspirado de interior incluido asientos.<br>
+                                            🔴 Aspirado de baul.<br>
+                                            🔴 Limpieza de paneles y plásticos.<br>
+                                            🔴 Limpieza de marcos de puertas.<br>
+                                            🔴 Limpieza de alfombras.<br><br>
+
+                                            🔵 Limpieza detallada de pasaruedas, ruedas y llantas.💎 <br> 
+                                            🔵 Cera para brillo. <br>
+                                            🔵 Limpieza de asientos.💎 <br> 
+                                            🔵 Revividor de plásticos interiores. 💎<br>
+                                            🔵 Revividor de plásticos exteriores. 💎<br> 
+                                            
                                     </p>
                                 </label>
                             </div>
@@ -112,11 +103,10 @@
                                 <input type="radio" id="personalizado" name="washType" value="personalizado">
                                 <label for="personalizado" class="wash-card">
                                     <div class="wash-header">
-                                        <h4>Lavado Personalizado</h4>
-                                        <span class="price">Desde $20.000</span>
+                                        <h4>Servicio Personalizado</h4>                                        
                                     </div>
                                     <p class="wash-description">
-                                        Selecciona únicamente los servicios que necesitas para tu vehículo. Incluye lavado estándar como base.
+                                        Selecciona únicamente los servicios que necesitas para tu vehículo.
                                     </p>
                                 </label>
                             </div>
@@ -127,25 +117,37 @@
                     <div class="form-section" id="customServices" style="display: none;">
                         <h3>Servicios Personalizados</h3>
                         <div class="custom-services-grid">
-                            <div class="service-item base-service">
-                                <input type="checkbox" id="lavado-estandar" name="customServices" value="lavado-estandar" checked disabled>
-                                <label for="lavado-estandar">Lavado Estándar (Base)</label>
+                            <div class="service-item">
+                                <input type="checkbox" id="lavado-estandar" name="customServices" value="lavado-estandar">
+                                <label for="lavado-estandar">Lavado basico + Interior básico <span class="service-price">$20.000</span></label>
                             </div>
                             <div class="service-item">
-                                <input type="checkbox" id="limpieza-butacas" name="customServices" value="limpieza-butacas">
-                                <label for="limpieza-butacas">Limpieza de asientos <span class="service-price">$15.000</span></label>
+                                <input type="checkbox" id="lavado-basico" name="customServices" value="lavado-basico">
+                                <label for="lavado-basico">Lavado basico <span class="service-price">$13.000</span></label>
+                            </div>
+                            <div class="service-item">
+                                <input type="checkbox" id="interior-basico" name="customServices" value="interior-basico">
+                                <label for="interior-basico">Interior básico <span class="service-price">$13.000</span></label>
+                            </div>
+                            <div class="service-item">
+                                <input type="checkbox" id="lavado-detallado" name="customServices" value="lavado-detallado">
+                                <label for="lavado-detallado">Lavado al Detalle <span class="service-price">$25.000</span></label>
+                            </div>
+                            <div class="service-item">
+                                <input type="checkbox" id="limpieza-detallada-interior" name="customServices" value="limpieza-detallada-interior">
+                                <label for="limpieza-detallada-interior">Limpieza al detallada de Interior <span class="service-price">$25.000</span></label>
+                            </div>
+                            <div class="service-item">
+                                <input type="checkbox" id="full-detallado" name="customServices" value="full-detallado">
+                                <label for="full-detallado">Lavado al Detalle + Interior al Detalle + Revividor de plásticos.<span class="service-price">$50.000</span></label>
                             </div>
                             <div class="service-item">
                                 <input type="checkbox" id="revividor-interior" name="customServices" value="revividor-interior">
                                 <label for="revividor-interior">Revividor de plásticos interiores <span class="service-price">$10.000</span></label>
                             </div>
                             <div class="service-item">
-                                <input type="checkbox" id="abrillantado" name="customServices" value="abrillantado">
-                                <label for="abrillantado">Abrillantado de carrocería <span class="service-price">$70.000</span></label>
-                            </div>
-                            <div class="service-item">
                                 <input type="checkbox" id="pulido-opticas" name="customServices" value="pulido-opticas">
-                                <label for="pulido-opticas">Pulido de ópticas <span class="service-price">$45.000</span></label>
+                                <label for="pulido-opticas">Pulido de ópticas <span class="service-price">$60.000</span></label>
                             </div>
                             <div class="service-item">
                                 <input type="checkbox" id="pulido-cera" name="customServices" value="pulido-cera">
@@ -153,19 +155,19 @@
                             </div>
                             <div class="service-item">
                                 <input type="checkbox" id="limpieza-techo" name="customServices" value="limpieza-techo">
-                                <label for="limpieza-techo">Limpieza de techo <span class="service-price">$15.000</span></label>
+                                <label for="limpieza-techo">Limpieza de techo <span class="service-price">$20.000</span></label>
                             </div>
                             <div class="service-item">
                                 <input type="checkbox" id="lavado-motor" name="customServices" value="lavado-motor">
-                                <label for="lavado-motor">Lavado de motor <span class="service-price">$20.000</span></label>
+                                <label for="lavado-motor">Limpieza de motor <span class="service-price">$25.000</span></label>
                             </div>
                             <div class="service-item">
                                 <input type="checkbox" id="detallado-interior" name="customServices" value="detallado-interior">
-                                <label for="detallado-interior">Detallado Interior <span class="service-price">$40.000</span></label>
+                                <label for="detallado-interior">Limpieza al Detalle Interior <span class="service-price">$40.000</span></label>
                             </div>
                             <div class="service-item">
                                 <input type="checkbox" id="detallado-ruedas" name="customServices" value="detallado-ruedas">
-                                <label for="detallado-ruedas">Detallado de ruedas <span class="service-price">$15.000</span></label>
+                                <label for="detallado-ruedas">Limpieza al detalle de ruedas, pasaruedas y llantas <span class="service-price">$15.000</span></label>
                             </div>
                         </div>
                     </div>
@@ -176,20 +178,20 @@
                             <h3>Resumen del Pedido</h3>
                             <div class="summary-content">
                                 <div class="summary-item">
-                                    <span>Vehículo:</span>
-                                    <span id="summaryVehicle">-</span>
-                                </div>
-                                <div class="summary-item">
                                     <span>Tipo de lavado:</span>
-                                    <span id="summaryWashType">Lavado Plus</span>
+                                    <span id="summaryWashType">Lavado Estándar</span>
                                 </div>
                                 <div class="summary-item" id="summaryServices" style="display: none;">
                                     <span>Servicios adicionales:</span>
                                     <ul id="summaryServicesList" style="margin:0; padding-left:18px;"></ul>
                                 </div>
+                                <div class="summary-item" id="summaryPickupDelivery" style="display: none;">
+                                    <span>Búsqueda y entrega:</span>
+                                    <span>$6.000</span>
+                                </div>
                                 <div class="summary-total">
                                     <span>Subtotal:</span>
-                                    <span id="summaryTotal">$30.000</span>
+                                    <span id="summaryTotal">$20.000</span>
                                 </div>
                             </div>
                         </div>
