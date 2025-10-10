@@ -51,6 +51,8 @@ const pickupDeliveryCheckbox = document.getElementById('pickupDelivery');
 const summaryWashType = document.getElementById('summaryWashType');
 const summaryServices = document.getElementById('summaryServices');
 const summaryServicesList = document.getElementById('summaryServicesList');
+const summaryDiscount = document.getElementById('summaryDiscount');
+const summaryDiscountAmount = document.getElementById('summaryDiscountAmount');
 const summaryPickupDelivery = document.getElementById('summaryPickupDelivery');
 const summaryTotal = document.getElementById('summaryTotal');
 
@@ -126,15 +128,9 @@ function updateSummary() {
             summaryServices.style.display = 'none';
         }
         
-        // Verificar servicio de búsqueda y entrega
-        if (pickupDeliveryCheckbox && pickupDeliveryCheckbox.checked) {
-            summaryPickupDelivery.style.display = 'flex';
-        } else {
-            summaryPickupDelivery.style.display = 'none';
-        }
-        
         // Calcular total
         let total = 0;
+        let discount = 0;
         
         if (selectedWashType.value === 'personalizado') {
             // Para servicios personalizados, sumar todos los servicios seleccionados
@@ -144,13 +140,27 @@ function updateSummary() {
             selectedServices.forEach(input => {
                 total += PRECIOS.personalizado[input.value] || 0;
             });
+            
+            // Aplicar descuento del 15% si hay 3 o más servicios
+            if (selectedServices.length >= 3) {
+                discount = total * 0.15;
+                total = total - discount;
+                summaryDiscount.style.display = 'flex';
+                summaryDiscountAmount.textContent = `-$${discount.toLocaleString('es-AR')}`;
+            } else {
+                summaryDiscount.style.display = 'none';
+            }
         } else {
             total = PRECIOS[selectedWashType.value];
+            summaryDiscount.style.display = 'none';
         }
         
-        // Agregar servicio de búsqueda y entrega si está seleccionado
+        // Verificar servicio de búsqueda y entrega
         if (pickupDeliveryCheckbox && pickupDeliveryCheckbox.checked) {
+            summaryPickupDelivery.style.display = 'flex';
             total += 6000;
+        } else {
+            summaryPickupDelivery.style.display = 'none';
         }
         
         summaryTotal.textContent = `$${total.toLocaleString('es-AR')}`;
@@ -228,6 +238,14 @@ function generateWhatsAppMessage(formData) {
         selectedServices.forEach(service => {
             subtotal += PRECIOS.personalizado[service] || 0;
         });
+        
+        // Aplicar descuento del 15% si hay 3 o más servicios
+        let discount = 0;
+        if (selectedServices.length >= 3) {
+            discount = subtotal * 0.15;
+            subtotal = subtotal - discount;
+            message += `Descuento aplicado (15% por 3+ servicios): -$${discount.toLocaleString('es-AR')}\n`;
+        }
         
         // Agregar servicio de búsqueda y entrega si está seleccionado
         if (pickupDelivery) {
